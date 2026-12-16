@@ -1,0 +1,87 @@
+Environment: {'python': '3.13.18', 'system': 'Linux', 'machine': 'x86_64', 'seed': 2026, 'quick': False}
+
+=== Worked examples ===
+360 = 2^3 * 3^2 * 5,  84 = 2^2 * 3 * 7  ->  gcd = 12, lcm = 2520
+1001 = 7 * 11 * 13,  770 = 2 * 5 * 7 * 11  ->  gcd = 77, lcm = 10010
+2016 = 2^5 * 3^2 * 7,  7128 = 2^3 * 3^4 * 11  ->  gcd = 72, lcm = 199584
+a=3, m=11: gcd=1, Bezout 3*(4) + 11*(-1) = 1;  inverse = 4  (check: 3*4 = 12 = 1 mod 11)
+a=17, m=43: gcd=1, Bezout 17*(-5) + 43*(2) = 1;  inverse = 38  (check: 17*38 = 646 = 1 mod 43)
+a=7, m=26: gcd=1, Bezout 7*(-11) + 26*(3) = 1;  inverse = 15  (check: 7*15 = 105 = 1 mod 26)
+a=35, m=64: gcd=1, Bezout 35*(11) + 64*(-6) = 1;  inverse = 11  (check: 35*11 = 385 = 1 mod 64)
+a=6, m=15: gcd=3, Bezout 6*(-2) + 15*(1) = 3;  NO inverse, because gcd = 3 > 1
+a=12, m=18: gcd=6, Bezout 12*(-1) + 18*(1) = 6;  NO inverse, because gcd = 6 > 1
+a=14, m=49: gcd=7, Bezout 14*(-3) + 49*(1) = 7;  NO inverse, because gcd = 7 > 1
+a=101, m=2026: gcd=1, Bezout 101*(-341) + 2026*(17) = 1;  inverse = 1685  (check: 101*1685 = 170185 = 1 mod 2026)
+CRT [(2, 3), (3, 5), (2, 7)]: x = 23 (mod 105)
+CRT [(1, 4), (4, 9), (6, 25)]: x = 481 (mod 900)
+System [(3, 6), (5, 8)]: classical CRT refused (not pairwise coprime); general solver -> x = 21 (mod 24)
+System [(3, 6), (4, 8)]: classical CRT refused (not pairwise coprime); general solver -> no solution
+System [(1, 4), (3, 6), (5, 10)]: classical CRT refused (not pairwise coprime); general solver -> x = 45 (mod 60)
+
+=== Randomized tests ===
+  pairs                20000
+  gcd_agree            20000
+  bezout_ok            20000
+  lcm_ok               20000
+  coprime_pairs        12195
+  inverse_ok           12195
+  no_inverse_ok        7805
+  noncoprime_pairs     7805
+  crt_systems          1000
+  crt_ok               1000
+  crt_brute_checked    755
+  crt_brute_unique     755
+  general_systems      1000
+  general_ok           1000
+
+=== Timing: factorization gcd vs Euclid (hard inputs) ===
+   16-bit inputs: factorization 1.307e-05 s, Euclid 5.767e-07 s, ratio 22.7x
+   20-bit inputs: factorization 5.689e-05 s, Euclid 6.330e-07 s, ratio 89.9x
+   24-bit inputs: factorization 2.521e-04 s, Euclid 5.298e-07 s, ratio 475.8x
+   28-bit inputs: factorization 1.048e-03 s, Euclid 7.538e-07 s, ratio 1390.5x
+   32-bit inputs: factorization 3.962e-03 s, Euclid 8.490e-07 s, ratio 4666.2x
+   36-bit inputs: factorization 1.675e-02 s, Euclid 8.341e-07 s, ratio 20086.3x
+   40-bit inputs: factorization 6.665e-02 s, Euclid 1.041e-06 s, ratio 64009.2x
+   44-bit inputs: factorization 2.475e-01 s, Euclid 9.247e-07 s, ratio 267670.1x
+   48-bit inputs: factorization 1.002e+00 s, Euclid 1.316e-06 s, ratio 761778.4x
+   52-bit inputs: factorization 4.682e+00 s, Euclid 1.793e-06 s, ratio 2610579.1x
+
+=== Timing: Euclid on large random integers ===
+     64 bits: Euclid 3.027e-06 s, mean steps 38.4
+    128 bits: Euclid 5.332e-06 s, mean steps 78.0
+    256 bits: Euclid 1.787e-05 s, mean steps 149.1
+    512 bits: Euclid 3.881e-05 s, mean steps 301.1
+   1024 bits: Euclid 1.192e-04 s, mean steps 601.5
+   2048 bits: Euclid 3.442e-04 s, mean steps 1202.6
+   4096 bits: Euclid 1.142e-03 s, mean steps 2388.0
+
+=== Timing: trial division on balanced semiprimes n = p*q ===
+   16-bit n: 6.531e-06 s (~1.28e+02 trial divisions)
+   18-bit n: 1.982e-05 s (~2.56e+02 trial divisions)
+   20-bit n: 2.285e-05 s (~5.12e+02 trial divisions)
+   22-bit n: 6.669e-05 s (~1.02e+03 trial divisions)
+   24-bit n: 1.207e-04 s (~2.05e+03 trial divisions)
+   26-bit n: 2.793e-04 s (~4.10e+03 trial divisions)
+   28-bit n: 5.341e-04 s (~8.19e+03 trial divisions)
+   30-bit n: 1.464e-03 s (~1.64e+04 trial divisions)
+   32-bit n: 2.340e-03 s (~3.28e+04 trial divisions)
+   34-bit n: 4.210e-03 s (~6.55e+04 trial divisions)
+   36-bit n: 8.558e-03 s (~1.31e+05 trial divisions)
+   38-bit n: 1.712e-02 s (~2.62e+05 trial divisions)
+   40-bit n: 2.180e-02 s (~5.24e+05 trial divisions)
+   42-bit n: 5.657e-02 s (~1.05e+06 trial divisions)
+   44-bit n: 9.849e-02 s (~2.10e+06 trial divisions)
+   46-bit n: 2.017e-01 s (~4.19e+06 trial divisions)
+   48-bit n: 4.433e-01 s (~8.39e+06 trial divisions)
+   50-bit n: 9.121e-01 s (~1.68e+07 trial divisions)
+   52-bit n: 1.917e+00 s (~3.36e+07 trial divisions)
+  fit: time ~ 2^(-24.31 + 0.482*bits)   (theory: slope 0.5)
+    extrapolated    64-bit: 10^2.0 s = 10^-5.5 years
+    extrapolated   128-bit: 10^11.2 s = 10^3.7 years
+    extrapolated   256-bit: 10^29.8 s = 10^22.3 years
+    extrapolated   512-bit: 10^66.9 s = 10^59.4 years
+    extrapolated  1024-bit: 10^141.1 s = 10^133.6 years
+    extrapolated  2048-bit: 10^289.6 s = 10^282.1 years
+plots saved in /tmp/dm3/figures
+
+Done, results are in /tmp/dm3/figures
